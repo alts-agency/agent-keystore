@@ -219,3 +219,10 @@ it('opens the real Keystore, and leaves neither a process nor the port after Ctr
   await expect.poll(() => pids.filter(alive), { timeout: 5000 }).toEqual([])
   expect(await isFree('127.0.0.1')).toBe(true)
 }, 120_000)
+
+it('runs on tools without a ws that a caller can bring down', () => {
+  const locked = [...readFileSync('pnpm-lock.yaml', 'utf8').matchAll(/^ {2}ws@(\d+)\.(\d+)\.(\d+):/gm)].map((found) => found.slice(1).map(Number))
+  expect(locked).not.toEqual([])
+  const faulty = locked.filter(([major, minor, patch]) => major < 8 || (major === 8 && (minor < 23 || (minor === 23 && patch < 4))))
+  expect(faulty.map((version) => version.join('.'))).toEqual([])
+})

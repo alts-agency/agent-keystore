@@ -4,6 +4,6 @@ allowBuilds:
   esbuild: true
   workerd: true
 
-# ws below 8.23.0 can be made to exhaust memory by pong replies; only dev tools use it.
+# ws below 8.23.4 lets a caller bring down the server that uses it; only dev tools use it, and `npm start` runs them.
 overrides:
-  "ws@<8.23.0": "8.23.0"
+  "ws@<8.23.4": "8.23.4"
