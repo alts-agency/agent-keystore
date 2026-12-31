@@ -1,0 +1,42 @@
+{
+  // Copy this file to wrangler.jsonc and fill in each value that says where to get it. README.md, "Deploying", has the order.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "keystore",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  // The console is reached only at your own hostname, behind Cloudflare Access: keep workers.dev and preview addresses off.
+  "workers_dev": false,
+  "preview_urls": false,
+  // A hostname on a domain that is already in your Cloudflare account, for example keystore.your-domain.com.
+  "routes": [{ "pattern": "keystore.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "keystore",
+      // Printed by: npx wrangler d1 create keystore
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  // Production is the default, so a plain deploy can never run as development (which signs everybody in as DEV_USER).
+  // Local development: a file .dev.vars beside this one with ENVIRONMENT=development (not in git).
+  "vars": {
+    "ENVIRONMENT": "production",
+    // Your Secrets Store's id, printed by: npx wrangler secrets-store store create keystore --remote
+    // (or "store list --remote" if the account already has one). While empty, no key can be saved to Cloudflare.
+    "CF_STORE_ID": "",
+    // Zero Trust dashboard, your team name: https://<team>.cloudflareaccess.com. While empty, nobody is let in.
+    "TEAM_DOMAIN": "",
+    // The "Application Audience (AUD) Tag" of the Access application you make for the console. While empty, nobody is let in.
+    "POLICY_AUD": "",
+    // The folder your key files are in, for example C:\\Users\\you\\keys (<env>\\<name>.local under it). While empty, no file key can be replaced.
+    "DESKTOP_KEYS": ""
+  }
+}

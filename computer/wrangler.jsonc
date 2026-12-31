@@ -1,0 +1,28 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // A computer's own Keystore. It is run by `vite preview` with the config beside this file and never deployed: it has no
+  // sign-in, and is safe only because nothing but this computer reaches it (shared/own.ts).
+  "name": "keystore-computer",
+  "main": "../worker/index.ts",
+  "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "keystore",
+      // Made up: the list is a file under .wrangler/computer.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../worker/migrations"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "computer"
+  }
+}

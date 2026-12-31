@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140" role="img" aria-label="Keystore, by Alts Agency">
+  <title>Keystore</title>
+  <rect width="140" height="140" rx="32" fill="#0b0d0f" />
+  <polyline points="42,32 86,70 42,108" fill="none" stroke="#d9a94e" stroke-width="17" stroke-linecap="butt" stroke-linejoin="miter" />
+  <g fill="#ffffff">
+    <circle cx="107" cy="63" r="13" />
+    <rect x="101" y="69" width="11" height="20" rx="3.5" />
+  </g>
+  <text x="170" y="88" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.5" fill="#edeff1">Keystore</text>
+</svg>

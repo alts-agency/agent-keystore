@@ -1,0 +1,9 @@
+# Sent with every page and asset (Cloudflare and `wrangler dev` read this file, `vite dev` does not). The API's answers have their own.
+# style-src 'unsafe-inline': Vue and the scenes set inline styles, and the notices bring their own style sheet.
+# connect-src 127.0.0.1:47802: the laptop's door (src/lib/laptop.ts). A build with another VITE_LAPTOP_URL names that address here.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:47802; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000
